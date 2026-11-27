@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit Imprimible de Exposición — Operación Hacker · Expediente 37.313 (UNEFA)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #11161F;
+            --slate-900: #192230;
+            --slate-800: #263244;
+            --slate-600: #475569;
+            --slate-500: #64748B;
+            --slate-300: #CBD5E1;
+            --slate-200: #E2E8F0;
+            --slate-100: #F1F5F9;
+            --slate-50: #F8FAFC;
+            --amber: #D99B26;
+            --amber-soft: #FDF6E7;
+            --amber-border: #E8C77B;
+            --emerald: #3FA37C;
+            --emerald-soft: #ECF8F2;
+            --emerald-border: #A7DCC6;
+            --crimson: #B83B3B;
+            --crimson-soft: #FDF2F2;
+            --crimson-border: #EABABA;
+            --ink: #111827;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--ink);
+            background-color: #DCE3EC;
+            line-height: 1.35;
+            font-size: 9pt;
+        }
+
+        /* Barra informativa solo para vista en pantalla */
+        .screen-guide {
+            max-width: 8.5in;
+            margin: 16px auto 0;
+            background: var(--slate-950);
+            color: #E2E8F0;
+            padding: 10px 16px;
+            border-radius: 4px;
+            border-left: 4px solid var(--amber);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-size: 8.5pt;
+        }
+
+        .screen-guide strong {
+            color: var(--amber);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Contenedor exacto tamaño Carta (8.5in x 11in) */
+        .page {
+            width: 8.5in;
+            height: 11in;
+            margin: 18px auto;
+            background: var(--white);
+            padding: 0.42in 0.46in 0.36in;
+            box-shadow: 0 10px 28px rgba(17, 22, 31, 0.18);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        /* Encabezado Principal (Página 1) */
+        .hero-header {
+            background: var(--slate-950);
+            color: var(--white);
+            padding: 12px 16px 11px;
+            border-bottom: 3px solid var(--amber);
+            border-radius: 2px;
+        }
+
+        .hero-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.2pt;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--amber);
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .hero-title {
+            font-size: 14.5pt;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.15;
+            color: var(--white);
+        }
+
+        .hero-title span {
+            color: #94A3B8;
+            font-weight: 600;
+            font-size: 10pt;
+            margin-left: 6px;
+        }
+
+        .hero-subtitle {
+            margin-top: 4px;
+            font-size: 8.2pt;
+            color: #CBD5E1;
+            font-weight: 500;
+        }
+
+        .hero-meta {
+            margin-top: 7px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 7pt;
+            color: #94A3B8;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Encabezado compacto (Páginas 2, 3 y 4) */
+        .running-header {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 6px 12px;
+            border-bottom: 2.5px solid var(--amber);
+            border-radius: 2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.2pt;
+            letter-spacing: 0.05em;
+        }
+
+        .running-header .rh-left {
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .running-header .rh-right {
+            color: #CBD5E1;
+            font-weight: 500;
+        }
+
+        /* Títulos de Sección */
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1.5px solid var(--slate-900);
+            padding-bottom: 3px;
+            margin-bottom: 7px;
+        }
+
+        .section-title {
+            font-size: 9pt;
+            font-weight: 800;
+            color: var(--slate-950);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sec-num {
+            background: var(--slate-900);
+            color: var(--amber);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7pt;
+            font-weight: 700;
+            padding: 1.5px 5px;
+            border-radius: 2px;
+        }
+
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.8pt;
+            color: var(--slate-600);
+            font-weight: 600;
+        }
+
+        /* SECCIÓN 1: Gafetes Recortables */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .badge-card {
+            border: 1.4px dashed #64748B;
+            border-radius: 3px;
+            background: var(--white);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .badge-top {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 5px 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--amber);
+        }
+
+        .badge-role {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7pt;
+            font-weight: 700;
+            color: var(--amber);
+            letter-spacing: 0.03em;
+        }
+
+        .badge-cut {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.2pt;
+            color: #CBD5E1;
+            text-transform: uppercase;
+        }
+
+        .badge-body {
+            padding: 7px 9px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .badge-name-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            border-bottom: 1px dotted var(--slate-300);
+            padding-bottom: 3px;
+        }
+
+        .badge-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.6pt;
+            font-weight: 700;
+            color: var(--slate-500);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-name {
+            font-size: 9.5pt;
+            font-weight: 800;
+            color: var(--slate-950);
+        }
+
+        .badge-editable-hint {
+            margin-left: auto;
+            font-size: 6pt;
+            color: var(--slate-500);
+            font-style: italic;
+        }
+
+        .badge-station {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-left: 3px solid var(--emerald);
+            padding: 3px 6px;
+            font-size: 7.3pt;
+            font-weight: 600;
+            color: var(--slate-900);
+        }
+
+        .badge-station strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.6pt;
+            color: var(--emerald);
+            text-transform: uppercase;
+        }
+
+        .badge-func {
+            font-size: 7.4pt;
+            color: #334155;
+            line-height: 1.32;
+        }
+
+        .badge-foot {
+            border-top: 1px solid var(--slate-200);
+            padding: 3px 9px;
+            background: var(--slate-50);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.1pt;
+            color: var(--slate-500);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* SECCIÓN 2: Tarjetas de Evidencia Forense */
+        .case-banner {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-left: 3px solid var(--slate-900);
+            padding: 4px 8px;
+            margin-bottom: 7px;
+            font-size: 7.5pt;
+            color: var(--slate-800);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .case-banner strong {
+            color: var(--slate-950);
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .evidence-card {
+            border: 1px solid var(--slate-300);
+            border-radius: 3px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .evidence-card.is-key {
+            border-top: 3px solid var(--emerald);
+        }
+
+        .evidence-card.is-noise {
+            border-top: 3px solid var(--slate-500);
+            border-style: solid;
+            border-width: 3px 1px 1px 1px;
+        }
+
+        .ev-header {
+            padding: 5px 8px;
+            background: var(--slate-50);
+            border-bottom: 1px solid var(--slate-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ev-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.4pt;
+            font-weight: 700;
+            padding: 1.5px 5px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .is-key .ev-badge {
+            background: var(--emerald-soft);
+            color: #1F6E50;
+            border: 1px solid var(--emerald-border);
+        }
+
+        .is-noise .ev-badge {
+            background: var(--slate-100);
+            color: var(--slate-600);
+            border: 1px solid var(--slate-300);
+        }
+
+        .ev-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.5pt;
+            color: var(--slate-600);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .ev-submeta {
+            padding: 3px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.5pt;
+            color: var(--slate-800);
+            background: var(--white);
+            border-bottom: 1px dashed var(--slate-200);
+        }
+
+        .ev-submeta strong {
+            color: var(--slate-950);
+        }
+
+        .ev-text {
+            padding: 6px 8px 7px;
+            font-size: 7.35pt;
+            color: #1E293B;
+            line-height: 1.36;
+            text-align: left;
+        }
+
+        /* SECCIÓN 3: Diagrama de Flujo */
+        .flow-wrapper {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 3px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .flow-row {
+            display: grid;
+            grid-template-columns: 1fr 18px 1fr 18px 1fr;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .flow-row+.flow-row {
+            margin-top: 7px;
+        }
+
+        .flow-step {
+            background: var(--white);
+            border: 1px solid var(--slate-300);
+            border-left: 3px solid var(--slate-900);
+            border-radius: 2px;
+            padding: 5px 7px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            min-height: 38px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .flow-step.step-amber {
+            border-left-color: var(--amber);
+        }
+
+        .flow-step.step-emerald {
+            border-left-color: var(--emerald);
+        }
+
+        .flow-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.2pt;
+            font-weight: 700;
+            background: var(--slate-900);
+            color: var(--amber);
+            width: 17px;
+            height: 17px;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .flow-step.step-emerald .flow-num {
+            background: var(--emerald);
+            color: var(--white);
+        }
+
+        .flow-body {
+            font-size: 7pt;
+            line-height: 1.25;
+            color: var(--slate-800);
+        }
+
+        .flow-body strong {
+            display: block;
+            font-size: 7.2pt;
+            color: var(--slate-950);
+            margin-bottom: 1px;
+        }
+
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-500);
+        }
+
+        /* Tablas Editorial / Forense */
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7pt;
+            background: var(--white);
+            border: 1px solid var(--slate-300);
+        }
+
+        table.data-table thead th {
+            background: var(--slate-900);
+            color: var(--white);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.6pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            text-align: left;
+            padding: 4.5px 6px;
+            border-bottom: 2px solid var(--amber);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        table.data-table thead th:last-child {
+            border-right: none;
+        }
+
+        table.data-table tbody tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        table.data-table tbody tr:nth-child(even) {
+            background: var(--slate-50);
+        }
+
+        table.data-table tbody td {
+            padding: 4px 6px;
+            border-bottom: 1px solid var(--slate-200);
+            border-right: 1px solid var(--slate-200);
+            vertical-align: top;
+            line-height: 1.26;
+            color: #1E293B;
+        }
+
+        table.data-table tbody td:last-child {
+            border-right: none;
+        }
+
+        table.data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mono-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 6.7pt;
+            color: var(--slate-950);
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            padding: 1px 4px;
+            border-radius: 2px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .door-direct {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.6pt;
+            color: #1F6E50;
+            background: var(--emerald-soft);
+            border: 1px solid var(--emerald-border);
+            padding: 1px 4px;
+            border-radius: 2px;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .code-inline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.6pt;
+            background: var(--slate-100);
+            border: 1px solid var(--slate-200);
+            padding: 0.5px 3px;
+            border-radius: 2px;
+            color: var(--slate-950);
+            font-weight: 600;
+        }
+
+        /* Tabla Legal (Página 2 - compacta y clara) */
+        table.legal-table tbody td {
+            padding: 3.6px 5.5px;
+            font-size: 6.85pt;
+            line-height: 1.24;
+        }
+
+        .art-cell {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--slate-950);
+            white-space: nowrap;
+        }
+
+        /* Tabla Técnica (Página 3) */
+        table.tech-table tbody td {
+            padding: 4.5px 6.5px;
+            font-size: 7.15pt;
+            line-height: 1.28;
+        }
+
+        .file-cell {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--slate-900);
+            font-size: 6.9pt;
+            white-space: nowrap;
+        }
+
+        /* Franja de Controles (Página 3) */
+        .controls-strip {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-300);
+            border-left: 3px solid var(--amber);
+            border-radius: 3px;
+            padding: 6px 9px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .controls-strip-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.8pt;
+            font-weight: 700;
+            color: var(--slate-900);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px 10px;
+            font-size: 6.9pt;
+            color: #334155;
+        }
+
+        .ctrl-item {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            line-height: 1.25;
+        }
+
+        .kbd {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.4pt;
+            font-weight: 700;
+            background: var(--slate-900);
+            color: var(--amber);
+            padding: 1px 4px;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+
+        /* SECCIÓN 6: Recuadros de Validación y Escala */
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 10px;
+        }
+
+        .criteria-box {
+            border: 1px solid var(--slate-300);
+            border-radius: 3px;
+            background: var(--white);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .criteria-head {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 6px 10px;
+            font-size: 7.6pt;
+            font-weight: 700;
+            border-bottom: 2px solid var(--emerald);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .criteria-box.box-scale .criteria-head {
+            border-bottom-color: var(--amber);
+        }
+
+        .criteria-letter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.8pt;
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--amber);
+            padding: 1px 5px;
+            border-radius: 2px;
+        }
+
+        .criteria-body {
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+        }
+
+        .val-step {
+            display: flex;
+            gap: 7px;
+            align-items: flex-start;
+            font-size: 7.4pt;
+            line-height: 1.32;
+            color: #1E293B;
+        }
+
+        .val-idx {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 7pt;
+            color: var(--white);
+            background: var(--slate-800);
+            width: 17px;
+            height: 17px;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .scale-item {
+            border: 1px solid var(--slate-200);
+            border-left-width: 4px;
+            border-radius: 2px;
+            padding: 6px 8px;
+            background: var(--white);
+        }
+
+        .scale-item.s-ok {
+            border-left-color: var(--emerald);
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+            border-left-color: var(--emerald);
+        }
+
+        .scale-item.s-warn {
+            border-left-color: var(--amber);
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            border-left-color: var(--amber);
+        }
+
+        .scale-item.s-fail {
+            border-left-color: var(--crimson);
+            background: var(--crimson-soft);
+            border-color: var(--crimson-border);
+            border-left-color: var(--crimson);
+        }
+
+        .scale-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+
+        .scale-range {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7pt;
+            font-weight: 700;
+            color: var(--slate-950);
+        }
+
+        .scale-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.5pt;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+
+        .s-ok .scale-tag {
+            background: var(--emerald);
+            color: var(--white);
+        }
+
+        .s-warn .scale-tag {
+            background: var(--amber);
+            color: var(--slate-950);
+        }
+
+        .s-fail .scale-tag {
+            background: var(--crimson);
+            color: var(--white);
+        }
+
+        .scale-desc {
+            font-size: 7.2pt;
+            color: #1E293B;
+            line-height: 1.28;
+        }
+
+        /* SECCIÓN 7: Hoja de Campo del Visitante (2 Copias por Página) */
+        .sheets-stack {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 0;
+        }
+
+        .field-sheet {
+            border: 1.25px solid var(--slate-900);
+            border-radius: 3px;
+            background: var(--white);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .fs-header {
+            background: var(--slate-950);
+            color: var(--white);
+            padding: 5px 10px;
+            border-bottom: 2px solid var(--amber);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fs-title {
+            font-size: 8.2pt;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .fs-copy-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.5pt;
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .fs-body {
+            padding: 7px 10px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .fs-fields {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            padding: 4px 8px;
+            font-size: 7.3pt;
+        }
+
+        .fs-write-line {
+            display: inline-block;
+            width: 175px;
+            border-bottom: 1px solid var(--slate-600);
+            margin-left: 4px;
+        }
+
+        .fs-block-title {
+            font-size: 7.3pt;
+            font-weight: 800;
+            color: var(--slate-950);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .fs-block-title .step-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.3pt;
+            background: var(--slate-900);
+            color: var(--amber);
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        .fs-clues-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5px;
+            padding: 4px 7px;
+            border: 1px solid var(--slate-200);
+            border-radius: 2px;
+            background: var(--white);
+            font-size: 7.1pt;
+            color: #1E293B;
+        }
+
+        .fs-clues-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            line-height: 1.25;
+        }
+
+        .chk-box {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border: 1.2px solid var(--slate-800);
+            border-radius: 1px;
+            flex-shrink: 0;
+            transform: translateY(1px);
+        }
+
+        .radio-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border: 1.2px solid var(--slate-800);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transform: translateY(1px);
+        }
+
+        .fs-two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .fs-quiz-box {
+            border: 1px solid var(--slate-200);
+            border-radius: 2px;
+            padding: 5px 7px;
+            background: var(--white);
+        }
+
+        .fs-options {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 6.9pt;
+            color: #1E293B;
+            line-height: 1.24;
+        }
+
+        .fs-options li {
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .fs-verdict {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-300);
+            border-left: 3px solid var(--emerald);
+            padding: 4.5px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.1pt;
+            color: var(--slate-950);
+        }
+
+        .fs-mini-line {
+            display: inline-block;
+            width: 34px;
+            border-bottom: 1px solid var(--slate-800);
+            margin: 0 4px;
+        }
+
+        .fs-verdict-checks {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.7pt;
+            font-weight: 600;
+        }
+
+        .cut-divider {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 9px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.4pt;
+            color: var(--slate-500);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .cut-divider::before,
+        .cut-divider::after {
+            content: "";
+            flex: 1;
+            border-top: 1.2px dashed #94A3B8;
+        }
+
+        /* Pie de página fijo en las 4 hojas */
+        .page-footer {
+            margin-top: 8px;
+            padding-top: 5px;
+            border-top: 1px solid var(--slate-300);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 6.6pt;
+            color: var(--slate-600);
+        }
+
+        .page-footer .pf-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--slate-900);
+            white-space: nowrap;
+            margin-left: 12px;
+        }
+
+        /* Reglas estrictas de impresión a exactamente 4 páginas Carta */
+        @page {
+            size: letter portrait;
+            margin: 0;
+        }
+
+        @media print {
+
+            html,
+            body {
+                width: 8.5in;
+                background: var(--white);
+                margin: 0;
+                padding: 0;
+            }
+
+            .screen-guide {
+                display: none !important;
+            }
+
+            .page {
+                width: 8.5in;
+                height: 10.96in;
+                max-height: 10.96in;
+                margin: 0;
+                box-shadow: none;
+                border: none;
+                page-break-after: always;
+                break-after: page;
+                overflow: hidden;
+            }
+
+            .page:last-of-type {
+                page-break-after: auto;
+                break-after: auto;
+            }
+
+            .badge-card,
+            .evidence-card,
+            .flow-wrapper,
+            .flow-step,
+            .criteria-box,
+            .field-sheet,
+            .controls-strip,
+            table.data-table tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="screen-guide">
+        <div>
+            <strong>MODO VISTA PREVIA (4 PÁGINAS CARTA)</strong> · Usa <strong>Ctrl + P</strong> y selecciona
+            <strong>Guardar como PDF</strong> · Tamaño: <strong>Carta</strong> · Márgenes: <strong>Ninguno</strong> ·
+            Activa <strong>Gráficos de fondo</strong>.
+        </div>
+        <div><strong>EXPEDIENTE K-26-0048</strong></div>
+    </div>
+
+    <!-- ==================== PÁGINA 1 ==================== -->
+    <section class="page">
+        <div class="page-content">
+
+            <header class="hero-header">
+                <div class="hero-kicker">
+                    <span>KIT IMPRIMIBLE DE EXPOSICIÓN · EXPEDIENTE K-26-0048</span>
+                    <span>G.O. N.° 37.313 · 30 DE OCTUBRE DE 2001</span>
+                </div>
+                <h1 class="hero-title">OPERACIÓN HACKER — EXPEDIENTE 37.313 <span>(MATERIAL DE MESA Y TABLERO)</span>
+                </h1>
+                <p class="hero-subtitle">UNEFA · Ingeniería de Sistemas · Ley Especial contra los Delitos Informáticos
+                    (Gaceta Oficial N.° 37.313)</p>
+                <div class="hero-meta">
+                    <span>CÁTEDRA: Marco Legal para el Ejercicio de la Ingeniería de Sistemas</span>
+                    <span>REFERENCIA: Simulador inspirado en la División de Investigaciones de Delitos Informáticos
+                        (CICPC)</span>
+                </div>
+            </header>
+
+            <!-- SECCIÓN 1: GAFETES IDENTIFICADORES -->
+            <div>
+                <div class="section-head">
+                    <h2 class="section-title"><span class="sec-num">SECCIÓN 01</span> Gafetes Identificadores para los 4
+                        Integrantes (Recortables)</h2>
+                    <span class="section-tag">PORTAR DURANTE LA EXPOSICIÓN · 4 ROLES</span>
+                </div>
+
+                <div class="badges-grid">
+                    <article class="badge-card">
+                        <div class="badge-top">
+                            <span class="badge-role">ROL 01 — PERITO OPERADOR DE CONSOLA</span>
+                            <span class="badge-cut">✂ RECORTAR</span>
+                        </div>
+                        <div class="badge-body">
+                            <div class="badge-name-row">
+                                <span class="badge-label">Nombre:</span>
+                                <span class="badge-name">Brahyam Pineda</span>
+                                <span class="badge-editable-hint">(editable)</span>
+                            </div>
+                            <div class="badge-station">
+                                <strong>Estación:</strong> Terminal Principal (Juego Activo)
+                            </div>
+                            <p class="badge-func"><strong>Función:</strong> Desplaza al perito por las 5 salas con WASD,
+                                examina escritorios y terminales con [E], opera el cuestionario de 2 pasos e introduce
+                                los códigos de puerta.</p>
+                        </div>
+                        <div class="badge-foot">
+                            <span>UNEFA · ING. DE SISTEMAS</span>
+                            <span>EXPEDIENTE K-26-0048</span>
+                        </div>
+                    </article>
+
+                    <article class="badge-card">
+                        <div class="badge-top">
+                            <span class="badge-role">ROL 02 — ANALISTA DE BITÁCORA Y ENTREVISTAS</span>
+                            <span class="badge-cut">✂ RECORTAR</span>
+                        </div>
+                        <div class="badge-body">
+                            <div class="badge-name-row">
+                                <span class="badge-label">Nombre:</span>
+                                <span class="badge-name">Samuel Chivata</span>
+                                <span class="badge-editable-hint">(editable)</span>
+                            </div>
+                            <div class="badge-station">
+                                <strong>Estación:</strong> Bitácora [B] y Mesa de Evidencias
+                            </div>
+                            <p class="badge-func"><strong>Función:</strong> Guía las entrevistas a testigos (NPCs),
+                                separa evidencias clave del ruido forense en la Bitácora y localiza las claves numéricas
+                                en notas archivadas.</p>
+                        </div>
+                        <div class="badge-foot">
+                            <span>UNEFA · ING. DE SISTEMAS</span>
+                            <span>EXPEDIENTE K-26-0048</span>
+                        </div>
+                    </article>
+
+                    <article class="badge-card">
+                        <div class="badge-top">
+                            <span class="badge-role">ROL 03 — CONSULTOR JURÍDICO (GACETA 37.313)</span>
+                            <span class="badge-cut">✂ RECORTAR</span>
+                        </div>
+                        <div class="badge-body">
+                            <div class="badge-name-row">
+                                <span class="badge-label">Nombre:</span>
+                                <span class="badge-name">Cleiderson Parada</span>
+                                <span class="badge-editable-hint">(editable)</span>
+                            </div>
+                            <div class="badge-station">
+                                <strong>Estación:</strong> Manual Legal [M] y Ley Impresa
+                            </div>
+                            <p class="badge-func"><strong>Función:</strong> Contrasta los hechos hallados con el Manual
+                                Legal [M] para fundamentar el delito base (Paso 1) y las agravantes, accesorias o
+                                reparación civil (Paso 2).</p>
+                        </div>
+                        <div class="badge-foot">
+                            <span>UNEFA · ING. DE SISTEMAS</span>
+                            <span>EXPEDIENTE K-26-0048</span>
+                        </div>
+                    </article>
+
+                    <article class="badge-card">
+                        <div class="badge-top">
+                            <span class="badge-role">ROL 04 — COORDINADOR DE EXPEDIENTE / VOCERO</span>
+                            <span class="badge-cut">✂ RECORTAR</span>
+                        </div>
+                        <div class="badge-body">
+                            <div class="badge-name-row">
+                                <span class="badge-label">Nombre:</span>
+                                <span class="badge-name">Evelyn Marín</span>
+                                <span class="badge-editable-hint">(editable)</span>
+                            </div>
+                            <div class="badge-station">
+                                <strong>Estación:</strong> Tablero y Dictamen Pericial PDF
+                            </div>
+                            <p class="badge-func"><strong>Función:</strong> Presenta el Expediente K-26-0048 al jurado,
+                                entrega la Hoja de Campo a los visitantes y explica el Dictamen Pericial Forense final y
+                                las Observaciones Fiscales.</p>
+                        </div>
+                        <div class="badge-foot">
+                            <span>UNEFA · ING. DE SISTEMAS</span>
+                            <span>EXPEDIENTE K-26-0048</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: TARJETAS DE EVIDENCIA FORENSE Y RUIDO -->
+            <div>
+                <div class="section-head">
+                    <h2 class="section-title"><span class="sec-num">SECCIÓN 02</span> Tarjetas de Evidencia Forense y
+                        Ruido (Ejemplo en Vivo: Sala 1)</h2>
+                    <span class="section-tag">SALA 1 — OFICINA DE SOPORTE</span>
+                </div>
+
+                <div class="case-banner">
+                    <span><strong>Expediente 01:</strong> Intrusión y abuso de credenciales</span>
+                    <span><strong>Testigo (NPC):</strong> Carlos Méndez (Analista de Soporte)</span>
+                </div>
+
+                <div class="evidence-grid">
+                    <article class="evidence-card is-key">
+                        <div class="ev-header">
+                            <span class="ev-badge">EVIDENCIA CLAVE</span>
+                            <span class="ev-meta">TARJETA 1 · PUESTO 01</span>
+                        </div>
+                        <div class="ev-submeta"><strong>Estación:</strong> PUESTO 01 &nbsp;|&nbsp;
+                            <strong>Tipo:</strong> Sistema Digital</div>
+                        <p class="ev-text">«Registro del Syslog del servidor central: A las 22:14 hrs, la sesión
+                            'soporte_04' escaló permisos hacia el panel de gestión raíz de la infraestructura. La
+                            auditoría de integridad constató que no se alteró la lógica de los servicios, no se inyectó
+                            código malicioso ni se borraron archivos del sistema.»</p>
+                    </article>
+
+                    <article class="evidence-card is-key">
+                        <div class="ev-header">
+                            <span class="ev-badge">EVIDENCIA CLAVE</span>
+                            <span class="ev-meta">TARJETA 2 · PUESTO 02</span>
+                        </div>
+                        <div class="ev-submeta"><strong>Estación:</strong> PUESTO 02 &nbsp;|&nbsp;
+                            <strong>Tipo:</strong> Documento</div>
+                        <p class="ev-text">«Volcado de memoria del enrutador y tabla de sesiones: Se verificó una
+                            interacción activa no autorizada con los módulos internos de configuración. El análisis
+                            forense descartó descarga de bases de datos, forja de firmas probatorias o transmisión de
+                            secretos de Estado hacia el exterior; la conducta se limitó a penetrar y usar el entorno
+                            restringido sin contar con habilitación.»</p>
+                    </article>
+
+                    <article class="evidence-card is-key">
+                        <div class="ev-header">
+                            <span class="ev-badge">EVIDENCIA CLAVE</span>
+                            <span class="ev-meta">TARJETA 3 · ANALISTA</span>
+                        </div>
+                        <div class="ev-submeta"><strong>Estación:</strong> ANALISTA &nbsp;|&nbsp; <strong>Tipo:</strong>
+                            Sistema Digital + Testimonio de Carlos Méndez</div>
+                        <p class="ev-text">«Expediente de talento humano: El operador 'soporte_04' se valió de una
+                            credencial alfanumérica confidencial asignada originalmente a un supervisor desvinculado de
+                            la empresa hace dos meses, cuya contraseña no fue revocada. El investigado aprovechó sus
+                            funciones ordinarias de mesa de ayuda técnica para ejecutar la intrusión.» (Corroborado en
+                            entrevista por Carlos Méndez, Analista de Soporte).</p>
+                    </article>
+
+                    <article class="evidence-card is-noise">
+                        <div class="ev-header">
+                            <span class="ev-badge">RUIDO FORENSE DESCARTABLE</span>
+                            <span class="ev-meta">TARJETA 4 · DESCARTE</span>
+                        </div>
+                        <div class="ev-submeta"><strong>Estaciones:</strong> IMPRESORA 01 y FACTURAS</div>
+                        <p class="ev-text">«IMPRESORA 01: Aviso de soporte — Bandeja 2 trabada con papel reciclado. Rol
+                            de guardias del fin de semana. | FACTURAS: Compra de 10 resmas de papel bond, 3 cajas de
+                            bolígrafos, grapas y 2 tóners por Bs. 850.000. Sin relación con el delito informático.»</p>
+                    </article>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="page-footer">
+            <span>Material de Apoyo Didáctico · Videojuego Operación Hacker / Expediente 37.313 (UNEFA) · Ley Especial
+                contra los Delitos Informáticos (G.O. N.° 37.313)</span>
+            <span class="pf-num">PÁGINA 1 DE 4</span>
+        </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 2 ==================== -->
+    <section class="page">
+        <div class="page-content">
+
+            <div class="running-header">
+                <span class="rh-left">EXPEDIENTE K-26-0048 · OPERACIÓN HACKER — EXPEDIENTE 37.313</span>
+                <span class="rh-right">FLUJO PERICIAL Y COMPARADOR JURÍDICO (G.O. 37.313)</span>
+            </div>
+
+            <!-- SECCIÓN 3: FLUJO DE INVESTIGACIÓN Y 5 NIVELES -->
+            <div>
+                <div class="section-head">
+                    <h2 class="section-title"><span class="sec-num">SECCIÓN 03</span> Flujo de Investigación Pericial y
+                        Resumen de los 5 Niveles</h2>
+                    <span class="section-tag">SECUENCIA EN CADA SALA</span>
+                </div>
+
+                <div class="flow-wrapper">
+                    <div class="flow-row">
+                        <div class="flow-step">
+                            <span class="flow-num">1</span>
+                            <div class="flow-body">
+                                <strong>Inspección [E] + Entrevista NPC</strong>
+                                Examinar estaciones, notas archivadas y entrevistar al testigo.
+                            </div>
+                        </div>
+                        <div class="flow-arrow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 8H13M13 8L9 4M13 8L9 12" stroke="#475569" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="flow-step step-amber">
+                            <span class="flow-num">2</span>
+                            <div class="flow-body">
+                                <strong>Bitácora [B]: Evidencia vs. Ruido</strong>
+                                Clasificar manualmente registros como «Relevante» o «Descartado».
+                            </div>
+                        </div>
+                        <div class="flow-arrow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 8H13M13 8L9 4M13 8L9 12" stroke="#475569" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="flow-step">
+                            <span class="flow-num">3</span>
+                            <div class="flow-body">
+                                <strong>Manual Legal [M]: Gaceta 37.313</strong>
+                                Consultar Definiciones (Art. 2) y Agravantes / Sanciones (Título III).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-row">
+                        <div class="flow-step step-amber">
+                            <span class="flow-num">4</span>
+                            <div class="flow-body">
+                                <strong>Terminal: Paso 1 y Paso 2</strong>
+                                Paso 1 (Delito principal) y Paso 2 (Agravantes / Accesorias / Civil).
+                            </div>
+                        </div>
+                        <div class="flow-arrow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 8H13M13 8L9 4M13 8L9 12" stroke="#475569" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="flow-step">
+                            <span class="flow-num">5</span>
+                            <div class="flow-body">
+                                <strong>Paso 3: Clave de Puerta</strong>
+                                Teclado de 4 dígitos en Salas 2, 3 y 5 (deducido de nota archivada).
+                            </div>
+                        </div>
+                        <div class="flow-arrow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 8H13M13 8L9 4M13 8L9 12" stroke="#475569" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="flow-step step-emerald">
+                            <span class="flow-num">6</span>
+                            <div class="flow-body">
+                                <strong>Dictamen Final PDF</strong>
+                                Calificación según Observaciones Fiscales al concluir las 5 salas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Sala / Sector</th>
+                            <th style="width: 26%;">Caso Investigado</th>
+                            <th style="width: 12%;">Testigo</th>
+                            <th style="width: 37%;">Respuestas (Paso 1 y Paso 2)</th>
+                            <th style="width: 10%;">Puerta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sala 1</strong><br>Oficina de Soporte</td>
+                            <td>Intrusión con contraseña retenida de exsupervisor (usuario <span
+                                    class="code-inline">soporte_04</span>).</td>
+                            <td>Carlos Méndez</td>
+                            <td><strong>Paso 1:</strong> Art. 6 (Acceso indebido).<br><strong>Paso 2:</strong> Arts. 27
+                                (num. 1 y 2) y 29 (Agravante +1/3 a 1/2 y trabajo comunitario o inhabilitación hasta 3
+                                años).</td>
+                            <td><span class="door-direct">Directa</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sala 2</strong><br>Núcleo de Servidores</td>
+                            <td>Sabotaje doloso con script/virus a servidores con firewalls y datos
+                                clínicos/patrimoniales.</td>
+                            <td>Luis Herrera</td>
+                            <td><strong>Paso 1:</strong> Art. 7, segundo aparte (Sabotaje mediante
+                                virus).<br><strong>Paso 2:</strong> Art. 9 (Agravante +1/3 a 1/2 por sistema protegido).
+                            </td>
+                            <td><span class="mono-pill">2048</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sala 3</strong><br>Área Financiera</td>
+                            <td>Desvío de transferencias insertando comandos contables falsos sin usar tarjetas
+                                plásticas.</td>
+                            <td>Patricia Silva</td>
+                            <td><strong>Paso 1:</strong> Art. 14 (Fraude informático).<br><strong>Paso 2:</strong> Art.
+                                31 (Indemnización civil obligatoria tasada por peritos).</td>
+                            <td><span class="mono-pill">8415</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sala 4</strong><br>Central de Comunicaciones</td>
+                            <td>Interceptación con sniffer desde servidor extranjero por acuerdo directivo para lucrar
+                                vendiendo correos en divisas, con efectos en Venezuela.</td>
+                            <td>Javier Rojas</td>
+                            <td><strong>Paso 1:</strong> Art. 21 (Violación de privacidad de
+                                comunicaciones).<br><strong>Paso 2:</strong> Arts. 3 (Extraterritorialidad) y 22
+                                (Agravante +1/3 a 1/2 por fin de lucro).</td>
+                            <td><span class="door-direct">Directa</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sala 5</strong><br>Laboratorio de Software</td>
+                            <td>Líder técnico sustrae código fuente propietario para vender licencias por acuerdo de la
+                                directiva de la contratista.</td>
+                            <td>Andrés Delgado</td>
+                            <td><strong>Paso 1:</strong> Art. 25 (Apropiación de propiedad intelectual).<br><strong>Paso
+                                    2:</strong> Arts. 5 y 28 (Multa societaria doble), Art. 27 (abuso de cargo), Art. 29
+                                (inhabilitación) y Art. 31 (indemnización civil por peritos).</td>
+                            <td><span class="mono-pill">5903</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SECCIÓN 4: COMPARADOR JURÍDICO COMPLETO -->
+            <div>
+                <div class="section-head">
+                    <h2 class="section-title"><span class="sec-num">SECCIÓN 04</span> Comparador Jurídico Completo
+                        (Gaceta Oficial N.° 37.313)</h2>
+                    <span class="section-tag">CONSULTA RÁPIDA · CONSULTOR JURÍDICO</span>
+                </div>
+
+                <table class="data-table legal-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 11%;">Artículo</th>
+                            <th style="width: 22%;">Figura Jurídica / Tipo Penal</th>
+                            <th style="width: 39%;">Pena / Regla Legal</th>
+                            <th style="width: 28%;">Aplicación en el Videojuego</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="art-cell">Art. 3</td>
+                            <td><strong>Extraterritorialidad</strong></td>
+                            <td>Aplica la ley venezolana si el delito cometido en el exterior produce efectos en
+                                Venezuela y no hubo juzgamiento foráneo.</td>
+                            <td>Sala 4 (ataque desde proxy extranjero con daño en el país).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Arts. 5 y 28</td>
+                            <td><strong>Responsabilidad y Sanción a Personas Jurídicas</strong></td>
+                            <td>Responden penalmente por decisión directiva con recursos o en interés social; sanción de
+                                multa por el doble del monto del delito.</td>
+                            <td>Sala 5 (acuerdo societario de la contratista para vender el código).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 6</td>
+                            <td><strong>Acceso Indebido</strong></td>
+                            <td>Prisión de 1 a 5 años y multa de 10 a 50 UT.</td>
+                            <td>Sala 1 (ingreso al panel raíz sin permiso y sin destrucción de datos).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 7</td>
+                            <td><strong>Sabotaje o Daño a Sistemas</strong></td>
+                            <td>Prisión de 4 a 8 años y multa de 400 a 800 UT. Con virus o programa destructivo (2.°
+                                aparte): prisión de 5 a 10 años y multa de 500 a 1.000 UT.</td>
+                            <td>Sala 2 (inserción dolosa de script destructivo/virus).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 9</td>
+                            <td><strong>Sistemas Protegidos (Agravante)</strong></td>
+                            <td>Aumenta de 1/3 a 1/2 las penas de los Arts. 6 y 7 si hay medidas de seguridad o data
+                                personal/patrimonial.</td>
+                            <td>Sala 2 (servidores con firewalls, cifrado e historiales clínicos/patrimoniales).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 14</td>
+                            <td><strong>Fraude Informático</strong></td>
+                            <td>Prisión de 3 a 7 años y multa de 300 a 700 UT.</td>
+                            <td>Sala 3 (manipulación algorítmica e instrucciones contables falsas).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 21</td>
+                            <td><strong>Violación de Privacidad de Comunicaciones</strong></td>
+                            <td>Prisión de 2 a 6 años y multa de 200 a 600 UT.</td>
+                            <td>Sala 4 (captura clandestina de correos y tráfico en tránsito).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 22</td>
+                            <td><strong>Agravante por Fin de Lucro</strong></td>
+                            <td>Aumenta de 1/3 a 1/2 la pena de los Arts. 20, 21 y 22 si hay provecho económico o
+                                perjuicio ajeno.</td>
+                            <td>Sala 4 (comercialización en divisas de los mensajes interceptados).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 25</td>
+                            <td><strong>Apropiación de Propiedad Intelectual</strong></td>
+                            <td>Prisión de 1 a 5 años y multa de 100 a 500 UT.</td>
+                            <td>Sala 5 (reproducción y venta ilícita de software propietario).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 27</td>
+                            <td><strong>Agravantes Generales (Título III)</strong></td>
+                            <td>Aumenta de 1/3 a 1/2 por usar contraseña ajena retenida/perdida (num. 1) o por abuso de
+                                cargo/función (num. 2).</td>
+                            <td>Salas 1 y 5 (clave retenida de exsupervisor y prevalimiento de cargo técnico).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 29</td>
+                            <td><strong>Penas Accesorias</strong></td>
+                            <td>Trabajo comunitario hasta 3 años (Arts. 6 y 8) e inhabilitación profesional o
+                                empresarial hasta 3 años por abuso de cargo.</td>
+                            <td>Salas 1 y 5 (sanción accesoria a los operadores técnicos).</td>
+                        </tr>
+                        <tr>
+                            <td class="art-cell">Art. 31</td>
+                            <td><strong>Indemnización Civil Obligatoria</strong></td>
+                            <td>En sentencias de Cap. II (propiedad) y Cap. V (orden económico), el juez fija
+                                obligatoriamente indemnización con auxilio de peritos.</td>
+                            <td>Salas 3 y 5 (reparación patrimonial del fraude y del software).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <footer class="page-footer">
+            <span>Material de Apoyo Didáctico · Videojuego Operación Hacker / Expediente 37.313 (UNEFA) · Ley Especial
+                contra los Delitos Informáticos (G.O. N.° 37.313)</span>
+            <span class="pf-num">PÁGINA 2 DE 4</span>
+        </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 3 ==================== -->
+    <section class="page">
+        <div class="page-content">
+
+            <div class="running-header">
+                <span class="rh-left">EXPEDIENTE K-26-0048 · OPERACIÓN HACKER — EXPEDIENTE 37.313</span>
+                <span class="rh-right">ARQUITECTURA MODULAR Y CRITERIOS DE EVALUACIÓN</span>
+            </div>
+
+            <!-- SECCIÓN 5: ARQUITECTURA MODULAR -->
+            <div>
+                <div class="section-head">
+                    <h2 class="section-title"><span class="sec-num">SECCIÓN 05</span> Arquitectura Modular del Sistema
+                        (HTML5 / Canvas 2D / JS Vanilla ES6+)</h2>
+                    <span class="section-tag">SIN FRAMEWORKS NI DEPENDENCIAS EXTERNAS</span>
+                </div>
+
+                <table class="data-table tech-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 22%;">Archivo / Módulo</th>
+                            <th style="width: 22%;">Rol en el Sistema</th>
+                            <th style="width: 56%;">Función y Componentes Exactos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="file-cell">index.html y Jugar.bat</td>
+                            <td><strong>Contenedor y Lanzador</strong></td>
+                            <td>Estructura las pantallas de inicio/victoria, los 5 modales interactivos, la hoja de
+                                impresión PDF (<span class="code-inline">@media print</span>) y el lanzador directo
+                                local en Chrome/Edge.</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">css/styles.css</td>
+                            <td><strong>Estilos Forenses e Impresión</strong></td>
+                            <td>Define el tema oscuro de análisis, tipografías Inter y JetBrains Mono, viñeta ambiental
+                                (<span class="code-inline">.vignette-layer</span>) y estilos de reporte imprimible.</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/data/rooms.js</td>
+                            <td><strong>Escenarios y Evidencias</strong></td>
+                            <td>Define <span class="code-inline">window.Game.ROOM_NAMES</span> y <span
+                                    class="code-inline">window.Game.ROOM_LAYOUTS</span> con las 5 salas, muebles, muros,
+                                NPCs, pistas válidas, ruido forense (<span class="code-inline">isNoise</span>) y códigos
+                                de puerta (<span class="code-inline">doorCode</span>).</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/data/puzzles.js</td>
+                            <td><strong>Expedientes Legales</strong></td>
+                            <td>Almacena <span class="code-inline">window.Game.PUZZLES</span> con los 5 casos, sus
+                                preguntas Paso 1 y Paso 2, las observaciones fiscales por cada opción incorrecta y el
+                                resumen del dictamen.</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/data/glossary.js</td>
+                            <td><strong>Manual Legal (G.O. 37.313)</strong></td>
+                            <td>Almacena <span class="code-inline">window.Game.GLOSSARY</span> con las definiciones
+                                técnicas del Art. 2 y las reglas penales/accesorias de la Ley Especial.</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/engine/state.js</td>
+                            <td><strong>Gestión del Estado Global</strong></td>
+                            <td>Administra <span class="code-inline">window.Game.State</span>: sala actual, pistas
+                                inspeccionadas, etiquetas de bitácora, preguntas a NPCs, contador de Observaciones
+                                Fiscales (<span class="code-inline">errors</span>), temporizador y cámara.</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/engine/textures.js</td>
+                            <td><strong>Texturas Procedurales</strong></td>
+                            <td>Genera en memoria (Canvas) los patrones visuales de concreto, rejilla de servidores,
+                                alfombra corporativa, baldosas, madera, metal de racks y muros.</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/engine/renderer.js</td>
+                            <td><strong>Motor Gráfico 2D</strong></td>
+                            <td>Dibuja en Canvas las salas, escritorios, racks con LEDs animados, NPCs, al perito,
+                                marcadores de inspección e iluminación.</td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/engine/audio.js</td>
+                            <td><strong>Síntesis Audio Web API</strong></td>
+                            <td>Sintetiza sonidos en tiempo real sin archivos de audio externos (pasos, papel, teclado,
+                                zumbido ambiental de servidores en Sala 2, diálogos, éxito, error, puerta y victoria).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="file-cell">js/main.js</td>
+                            <td><strong>Controlador y Bucle Principal</strong></td>
+                            <td>Ejecuta el ciclo <span class="code-inline">requestAnimationFrame</span>, colisiones,
+                                interacción <span class="code-inline">[E]</span>, Bitácora <span
+                                    class="code-inline">[B]</span>, Manual <span class="code-inline">[M]</span>,
+                                barajado/validación de pasos en el terminal, teclado numérico y generación de la tabla
+                                de dictamen final.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- REFERENCIA DE CONTROLES DEL JUEGO -->
+            <div class="controls-strip">
+                <div class="controls-strip-title">Controles y Operación en Consola (Juego 2D Vista Superior en Canvas
+                    HTML5 · 5 Salas Secuenciales o Acceso Directo desde Menú)</div>
+                <div class="controls-grid">
+                    <div class="ctrl-item"><span class="kbd">WASD / Flechas</span><span>Mover al perito por la
+                            sala.</span></div>
+                    <div class="ctrl-item"><span class="kbd">[E]</span><span>Inspeccionar estaciones, notas y
+                            entrevistar NPCs.</span></div>
+                    <div class="ctrl-item"><span class="kbd">[B]</span><span>Abrir Bitácora («Relevante» /
+                            «Descartado»).</span></div>
+                    <div class="ctrl-item"><span class="kbd">[M]</span><span>Manual Legal con buscador (Art. 2 y Título
+                            III).</span></div>
+                    <div class="ctrl-item"><span class="kbd">[N]</span><span>Activar / silenciar audio procedural (Web
+                            Audio API).</span></div>
+                    <div class="ctrl-item"><span class="kbd">[F] / [Esc]</span><span>Pantalla completa / Cerrar
+                            ventanas.</span></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 6: CRITERIOS DE VALIDACIÓN Y EVALUACIÓN -->
+            <div>
+                <div class="section-head">
+                    <h2 class="section-title"><span class="sec-num">SECCIÓN 06</span> Criterios de Validación y
+                        Evaluación del Ministerio Público</h2>
+                    <span class="section-tag">REGLAS DEL TERMINAL Y DICTAMEN FINAL</span>
+                </div>
+
+                <div class="criteria-grid">
+                    <article class="criteria-box">
+                        <div class="criteria-head">
+                            <span class="criteria-letter">RECUADRO A</span>
+                            <span>Estructura de Validación por Sala</span>
+                        </div>
+                        <div class="criteria-body">
+                            <div class="val-step">
+                                <span class="val-idx">1</span>
+                                <div><strong>Inspección y Entrevistas:</strong> El jugador recopila indicios y
+                                    testimonios en la Bitácora <span class="code-inline">[B]</span> (el juego
+                                    contabiliza las pistas válidas leídas frente al total de la sala).</div>
+                            </div>
+                            <div class="val-step">
+                                <span class="val-idx">2</span>
+                                <div><strong>Dictamen Jurídico en 2 Pasos:</strong> En el terminal se barajan 4 opciones
+                                    en cada paso. Solo hay 1 respuesta conforme por paso; cada fallo dispara una
+                                    «Observación de Fiscalía» explicando el error legal y suma +1 al contador de
+                                    observaciones.</div>
+                            </div>
+                            <div class="val-step">
+                                <span class="val-idx">3</span>
+                                <div><strong>Cerradura de Seguridad (Salas 2, 3 y 5):</strong> Exige introducir el
+                                    código de 4 dígitos encontrado en una nota de la sala para abrir la puerta.</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="criteria-box box-scale">
+                        <div class="criteria-head">
+                            <span class="criteria-letter">RECUADRO B</span>
+                            <span>Escala Final del Dictamen Pericial (Pantalla de Victoria)</span>
+                        </div>
+                        <div class="criteria-body">
+                            <div class="scale-item s-ok">
+                                <div class="scale-top">
+                                    <span class="scale-range">0 a 1 Observaciones Fiscales</span>
+                                    <span class="scale-tag">Conforme</span>
+                                </div>
+                                <p class="scale-desc"><strong>DICTAMEN APROBADO [Conforme]</strong> — Homologado en
+                                    primera instancia.</p>
+                            </div>
+
+                            <div class="scale-item s-warn">
+                                <div class="scale-top">
+                                    <span class="scale-range">2 a 4 Observaciones Fiscales</span>
+                                    <span class="scale-tag">Observado</span>
+                                </div>
+                                <p class="scale-desc"><strong>APROBADO CON OBSERVACIONES [Observado]</strong> —
+                                    Subsanado durante la instrucción.</p>
+                            </div>
+
+                            <div class="scale-item s-fail">
+                                <div class="scale-top">
+                                    <span class="scale-range">5 o más Observaciones Fiscales</span>
+                                    <span class="scale-tag">Revisión</span>
+                                </div>
+                                <p class="scale-desc"><strong>DEVUELTO POR FISCALÍA [Revisión]</strong> — Discrepancias
+                                    graves en la tipificación.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="page-footer">
+            <span>Material de Apoyo Didáctico · Videojuego Operación Hacker / Expediente 37.313 (UNEFA) · Ley Especial
+                contra los Delitos Informáticos (G.O. N.° 37.313)</span>
+            <span class="pf-num">PÁGINA 3 DE 4</span>
+        </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 4 ==================== -->
+    <section class="page">
+        <div class="page-content">
+
+            <div class="running-header">
+                <span class="rh-left">SECCIÓN 07 · HOJA DE CAMPO DEL VISITANTE / EVALUADOR</span>
+                <span class="rh-right">FORMATO DUPLICADO (2 COPIAS POR HOJA · IMPRIMIR VARIAS COPIAS)</span>
+            </div>
+
+            <div class="sheets-stack">
+
+                <!-- COPIA 1 -->
+                <article class="field-sheet">
+                    <div class="fs-header">
+                        <span class="fs-title">ACTA DE PERITAJE · HOJA DE CAMPO DEL VISITANTE — EXPEDIENTE
+                            K-26-0048</span>
+                        <span class="fs-copy-tag">COPIA A · DEMO EN VIVO</span>
+                    </div>
+                    <div class="fs-body">
+                        <div class="fs-fields">
+                            <span><strong>Nombre del Evaluador / Visitante:</strong><span
+                                    class="fs-write-line"></span></span>
+                            <span><strong>Sala Observada:</strong> Sala 1 — Oficina de Soporte (Expediente 01)</span>
+                        </div>
+
+                        <div>
+                            <div class="fs-block-title"><span class="step-pill">1</span> Clasificación de indicios
+                                inspeccionados (marca cuáles son Evidencia Clave y cuál es Ruido Forense):</div>
+                            <ul class="fs-clues-list">
+                                <li><span class="chk-box"></span><span><strong>PUESTO 01</strong> (Syslog escalado de
+                                        'soporte_04' sin virus ni borrado)</span></li>
+                                <li><span class="chk-box"></span><span><strong>PUESTO 02</strong> (Volcado de enrutador:
+                                        sin robo de BD ni secretos de Estado)</span></li>
+                                <li><span class="chk-box"></span><span><strong>ANALISTA</strong> (RRHH: contraseña
+                                        retenida de exsupervisor y abuso de función)</span></li>
+                                <li><span class="chk-box"></span><span><strong>Entrevista a Carlos Méndez</strong>
+                                        (Confirma cuenta de exempleado no dada de baja)</span></li>
+                                <li><span class="chk-box"></span><span><strong>IMPRESORA 01 / FACTURAS</strong> (Bandeja
+                                        trabada / Compra de papelería — <strong>¿Ruido?</strong> Sí / No)</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="fs-two-cols">
+                            <div class="fs-quiz-box">
+                                <div class="fs-block-title"><span class="step-pill">2</span> Paso 1 — Tipificación del
+                                    Delito Principal (G.O. N.° 37.313):</div>
+                                <ul class="fs-options">
+                                    <li><span class="radio-dot"></span><span><strong>Art. 6</strong> — Acceso Indebido
+                                            (1–5 años | 10–50 UT)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 11</strong> — Espionaje
+                                            Informático (3–6 años | 300–600 UT)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 20</strong> — Violación de
+                                            Privacidad de Data (2–6 años | 200–600 UT)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 12</strong> — Falsificación de
+                                            Documentos (3–6 años | 300–600 UT)</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="fs-quiz-box">
+                                <div class="fs-block-title"><span class="step-pill">3</span> Paso 2 — Agravantes y
+                                    Sanciones Accesorias aplicables:</div>
+                                <ul class="fs-options">
+                                    <li><span class="radio-dot"></span><span><strong>Arts. 27 y 29</strong> — Aumento
+                                            1/3 a 1/2 por contraseña retenida/abuso de función + trabajo comunitario o
+                                            inhabilitación hasta 3 años</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 9</strong> — Sistema protegido
+                                            con datos sensibles de salud/banca (5–10 años)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 8</strong> — Atenuación por
+                                            favorecimiento culposo</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 31</strong> — Indemnización
+                                            civil obligatoria (Cap. II y V)</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="fs-verdict">
+                            <span><strong>4. Veredicto en Pantalla:</strong> Observaciones Fiscales obtenidas:<span
+                                    class="fs-mini-line"></span></span>
+                            <div class="fs-verdict-checks">
+                                <span>Calificación final:</span>
+                                <span><span class="chk-box"></span> Conforme (0–1)</span>
+                                <span><span class="chk-box"></span> Observado (2–4)</span>
+                                <span><span class="chk-box"></span> Revisión (5+)</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="cut-divider">✂ CORTAR POR LA LÍNEA PUNTEADA · HOJA DE CAMPO DUPLICADA ✂</div>
+
+                <!-- COPIA 2 -->
+                <article class="field-sheet">
+                    <div class="fs-header">
+                        <span class="fs-title">ACTA DE PERITAJE · HOJA DE CAMPO DEL VISITANTE — EXPEDIENTE
+                            K-26-0048</span>
+                        <span class="fs-copy-tag">COPIA B · DEMO EN VIVO</span>
+                    </div>
+                    <div class="fs-body">
+                        <div class="fs-fields">
+                            <span><strong>Nombre del Evaluador / Visitante:</strong><span
+                                    class="fs-write-line"></span></span>
+                            <span><strong>Sala Observada:</strong> Sala 1 — Oficina de Soporte (Expediente 01)</span>
+                        </div>
+
+                        <div>
+                            <div class="fs-block-title"><span class="step-pill">1</span> Clasificación de indicios
+                                inspeccionados (marca cuáles son Evidencia Clave y cuál es Ruido Forense):</div>
+                            <ul class="fs-clues-list">
+                                <li><span class="chk-box"></span><span><strong>PUESTO 01</strong> (Syslog escalado de
+                                        'soporte_04' sin virus ni borrado)</span></li>
+                                <li><span class="chk-box"></span><span><strong>PUESTO 02</strong> (Volcado de enrutador:
+                                        sin robo de BD ni secretos de Estado)</span></li>
+                                <li><span class="chk-box"></span><span><strong>ANALISTA</strong> (RRHH: contraseña
+                                        retenida de exsupervisor y abuso de función)</span></li>
+                                <li><span class="chk-box"></span><span><strong>Entrevista a Carlos Méndez</strong>
+                                        (Confirma cuenta de exempleado no dada de baja)</span></li>
+                                <li><span class="chk-box"></span><span><strong>IMPRESORA 01 / FACTURAS</strong> (Bandeja
+                                        trabada / Compra de papelería — <strong>¿Ruido?</strong> Sí / No)</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="fs-two-cols">
+                            <div class="fs-quiz-box">
+                                <div class="fs-block-title"><span class="step-pill">2</span> Paso 1 — Tipificación del
+                                    Delito Principal (G.O. N.° 37.313):</div>
+                                <ul class="fs-options">
+                                    <li><span class="radio-dot"></span><span><strong>Art. 6</strong> — Acceso Indebido
+                                            (1–5 años | 10–50 UT)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 11</strong> — Espionaje
+                                            Informático (3–6 años | 300–600 UT)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 20</strong> — Violación de
+                                            Privacidad de Data (2–6 años | 200–600 UT)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 12</strong> — Falsificación de
+                                            Documentos (3–6 años | 300–600 UT)</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="fs-quiz-box">
+                                <div class="fs-block-title"><span class="step-pill">3</span> Paso 2 — Agravantes y
+                                    Sanciones Accesorias aplicables:</div>
+                                <ul class="fs-options">
+                                    <li><span class="radio-dot"></span><span><strong>Arts. 27 y 29</strong> — Aumento
+                                            1/3 a 1/2 por contraseña retenida/abuso de función + trabajo comunitario o
+                                            inhabilitación hasta 3 años</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 9</strong> — Sistema protegido
+                                            con datos sensibles de salud/banca (5–10 años)</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 8</strong> — Atenuación por
+                                            favorecimiento culposo</span></li>
+                                    <li><span class="radio-dot"></span><span><strong>Art. 31</strong> — Indemnización
+                                            civil obligatoria (Cap. II y V)</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="fs-verdict">
+                            <span><strong>4. Veredicto en Pantalla:</strong> Observaciones Fiscales obtenidas:<span
+                                    class="fs-mini-line"></span></span>
+                            <div class="fs-verdict-checks">
+                                <span>Calificación final:</span>
+                                <span><span class="chk-box"></span> Conforme (0–1)</span>
+                                <span><span class="chk-box"></span> Observado (2–4)</span>
+                                <span><span class="chk-box"></span> Revisión (5+)</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+        <footer class="page-footer">
+            <span>Material de Apoyo Didáctico · Videojuego Operación Hacker / Expediente 37.313 (UNEFA) · Ley Especial
+                contra los Delitos Informáticos (G.O. N.° 37.313)</span>
+            <span class="pf-num">PÁGINA 4 DE 4</span>
+        </footer>
+    </section>
+
+</body>
+
+</html>

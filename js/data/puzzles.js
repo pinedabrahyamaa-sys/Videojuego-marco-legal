@@ -137,7 +137,7 @@ window.Game.PUZZLES = {
         report: {
             room: "Sala 2: Servidores",
             crime: "Sabotaje con Virus en Sistema Protegido",
-            articles: "Arts. 7, 8 y 9",
+            articles: "Arts. 7 y 9",
             penalty: "Prisión de 5 a 10 años (+ 1/3 a 1/2) | Multa 500–1.000 UT"
         }
     },
@@ -164,7 +164,7 @@ window.Game.PUZZLES = {
                     text: "Manejo fraudulento de tarjetas inteligentes (Art. 16): Prisión de 5 a 10 años y multa de 500 a 1.000 UT.",
                     correct: false,
                     feedback: "Observación fiscal: La pericia física descartó clonación o alteración de tarjetas plásticas inteligentes de pago.",
-                    fiscalFeedback: "Fiscalía observa: El dictamen de laboratorio descartó manipulación o clonación de tarjetas plásticas inteligentes (definidas en Art. 2 lit. i); el ataque se ejecutó a nivel de comandos de software bancario. Consulte el Art. 14 en el Manual [M]."
+                    fiscalFeedback: "Fiscalía observa: El dictamen de laboratorio descartó manipulación o clonación de tarjetas plásticas inteligentes (definidas en Art. 2 lit. n); el ataque se ejecutó a nivel de comandos de software bancario. Consulte el Art. 14 en el Manual [M]."
                 },
                 {
                     text: "Obtención indebida de bienes o servicios (Art. 15): Prisión de 2 a 6 años y multa de 200 a 600 UT.",

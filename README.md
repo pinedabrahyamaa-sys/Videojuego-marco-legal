@@ -51,11 +51,11 @@ Como **Perito Forense de la División de Investigaciones de Delitos Informático
 
 ## 🏛️ Sectores Periciales
 
-1. **Sector 01 — Oficina de Soporte:** Acceso indebido y sabotaje a sistemas protegidos (*Arts. 6 y 7*).
-2. **Sector 02 — Núcleo de Servidores:** Posesión y distribución de equipos para vulnerar sistemas (*Arts. 9, 10 y 11*).
-3. **Sector 03 — Seguridad Perimetral:** Espionaje informático y revelación indebida de data o información confidencial (*Arts. 11, 20 y 21*).
-4. **Sector 04 — Administración y Finanzas:** Fraude por medios electrónicos y apropiación ilícita de fondos (*Arts. 14, 15 y 25*).
-5. **Sector 05 — Gerencia de Sistemas:** Corrupción de datos, falsificación de documentos telemáticos y responsabilidad penal corporativa (*Arts. 12, 17, 27 y 28*).
+1. **Sector 01 — Oficina de Soporte:** Acceso indebido con credencial ajena retenida y abuso de funciones (*Arts. 6, 27 y 29*).
+2. **Sector 02 — Núcleo de Servidores:** Sabotaje doloso mediante virus sobre sistemas protegidos con datos personales y patrimoniales (*Arts. 7 y 9*).
+3. **Sector 03 — Área Financiera:** Fraude informático mediante instrucciones falsas e indemnización civil pericial (*Arts. 14 y 31*).
+4. **Sector 04 — Central de Comunicaciones:** Interceptación ilícita de comunicaciones con extraterritorialidad y fin de lucro (*Arts. 3, 21 y 22*).
+5. **Sector 05 — Laboratorio de Software:** Apropiación de propiedad intelectual y responsabilidad penal corporativa (*Arts. 5, 25, 27, 28, 29 y 31*).
 
 ---
 

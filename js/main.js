@@ -1,6 +1,6 @@
 window.Game = window.Game || {};
 
-(function() {
+(function () {
 
     const State = window.Game.State;
     const Renderer = window.Game.Renderer;
@@ -729,6 +729,7 @@ window.Game = window.Game || {};
 
     // libreta de pistas
     function openNotebook() {
+        if (State.mode !== "PLAYING" && State.mode !== "TERMINAL") return;
         if (Audio) Audio.paper();
         State.notebookPreviousMode = State.mode;
         State.setMode("NOTEBOOK");
@@ -818,12 +819,22 @@ window.Game = window.Game || {};
     let currentManualTab = "definitions";
 
     // manual y pantalla final
-    function toggleManual() {
+    function closeManual() {
         if (Audio) Audio.uiClick();
-
-        if (State.mode === "MANUAL") {
+        if (State.manualPreviousMode === "TERMINAL") {
+            State.setMode("TERMINAL");
+        } else {
             State.setMode("PLAYING");
-        } else if (State.mode === "PLAYING") {
+        }
+        updateInteractionHint();
+    }
+
+    function toggleManual() {
+        if (State.mode === "MANUAL") {
+            closeManual();
+        } else if (State.mode === "PLAYING" || State.mode === "TERMINAL") {
+            if (Audio) Audio.uiClick();
+            State.manualPreviousMode = State.mode;
             State.setMode("MANUAL");
             renderManual();
         }
@@ -870,7 +881,7 @@ window.Game = window.Game || {};
         const tableContainer = document.getElementById("victory-table-container");
 
         if (timeEl) timeEl.innerText = State.formatTime(State.elapsedSeconds);
-        if (cluesEl) cluesEl.innerText = `${State.readClues.size} / ${State.getTotalCluesAllRooms()}`;
+        if (cluesEl) cluesEl.innerText = `${State.getReadCluesAllRooms()} / ${State.getTotalCluesAllRooms()}`;
         if (errorsEl) errorsEl.innerText = State.errors;
 
         if (dateEl) {
@@ -975,16 +986,6 @@ window.Game = window.Game || {};
         }
 
         if (item.kind === "puzzle") {
-
-            const interactables = getRoomInteractables();
-            const realClues = interactables.filter((i) => i.kind !== "puzzle" && !i.isNoise);
-            const unread = realClues.filter((i) => !State.readClues.has(i.key) && !State.readClues.has(`${State.currentRoom}_${i.index}`));
-
-            if (unread.length > 0) {
-                State.showTacticalToast(`EVIDENCIAS REQUERIDAS: Faltan ${unread.length} evidencia(s) obligatoria(s) por cotejar.`);
-                if (Audio) Audio.error();
-                return;
-            }
             openTerminal();
         } else {
             const wasAlreadyRead = State.readClues.has(item.key) || (item.sourceType === "desk" && State.readClues.has(`${State.currentRoom}_${item.index}`));
@@ -1092,13 +1093,13 @@ window.Game = window.Game || {};
             if (!document.fullscreenElement && !document.webkitFullscreenElement) {
                 const el = document.documentElement;
                 if (el.requestFullscreen) {
-                    el.requestFullscreen().catch(() => {});
+                    el.requestFullscreen().catch(() => { });
                 } else if (el.webkitRequestFullscreen) {
                     el.webkitRequestFullscreen();
                 }
             } else {
                 if (document.exitFullscreen) {
-                    document.exitFullscreen().catch(() => {});
+                    document.exitFullscreen().catch(() => { });
                 } else if (document.webkitExitFullscreen) {
                     document.webkitExitFullscreen();
                 }
@@ -1188,7 +1189,11 @@ window.Game = window.Game || {};
                     closeInterview();
                     return;
                 }
-                if (State.mode === "CLUE" || State.mode === "TERMINAL" || State.mode === "MANUAL") {
+                if (State.mode === "MANUAL") {
+                    closeManual();
+                    return;
+                }
+                if (State.mode === "CLUE" || State.mode === "TERMINAL") {
                     closeAnyOpenModal();
                     return;
                 }
@@ -1289,9 +1294,9 @@ window.Game = window.Game || {};
             closeClueBtn.addEventListener("click", closeClue);
         }
 
-        function startGame(startRoomIndex = 0) {
-            let roomNum = Number(startRoomIndex);
-            if (roomNum < 1) roomNum = roomNum + 1;
+        function startGame(targetRoom = 1) {
+            let roomNum = Number(targetRoom) || 1;
+            if (roomNum < 1) roomNum = 1;
             if (roomNum > 5) roomNum = 5;
 
             if (Audio) {
@@ -1323,14 +1328,14 @@ window.Game = window.Game || {};
         const btnStart = document.getElementById("btn-start");
         if (btnStart) {
             btnStart.addEventListener("click", () => {
-                startGame(0);
+                startGame(1);
             });
         }
 
         const sectorBtns = document.querySelectorAll(".btn-sector-select");
         sectorBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
-                const targetRoom = btn.dataset.room !== undefined ? Number(btn.dataset.room) : 0;
+                const targetRoom = btn.dataset.room !== undefined ? Number(btn.dataset.room) : 1;
                 startGame(targetRoom);
             });
         });
@@ -1342,7 +1347,7 @@ window.Game = window.Game || {};
                     Audio.uiClick();
                     Audio.stopServerHum();
                 }
-                startGame(0);
+                startGame(1);
             });
         }
 
@@ -1446,10 +1451,7 @@ window.Game = window.Game || {};
 
         const closeManualBtn = document.getElementById("close-manual");
         if (closeManualBtn) {
-            closeManualBtn.addEventListener("click", () => {
-                if (Audio) Audio.uiClick();
-                State.setMode("PLAYING");
-            });
+            closeManualBtn.addEventListener("click", closeManual);
         }
 
         const tabDefs = document.getElementById("tab-defs");

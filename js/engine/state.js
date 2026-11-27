@@ -13,6 +13,7 @@ window.Game = window.Game || {};
         quizSolvedByRoom: {},
         doorCodeInput: "",
         notebookPreviousMode: "PLAYING",
+        manualPreviousMode: "PLAYING",
         askedQuestionsByNpc: {},
         activeNPC: null,
         errors: 0,
@@ -204,15 +205,15 @@ window.Game = window.Game || {};
             return total;
         },
 
-        getReadCluesCurrentRoom: function() {
-            if (!window.Game.ROOM_LAYOUTS || !window.Game.ROOM_LAYOUTS[this.currentRoom]) return 0;
-            const layout = window.Game.ROOM_LAYOUTS[this.currentRoom];
+        getReadCluesInRoom: function(roomNum) {
+            if (!window.Game.ROOM_LAYOUTS || !window.Game.ROOM_LAYOUTS[roomNum]) return 0;
+            const layout = window.Game.ROOM_LAYOUTS[roomNum];
             let count = 0;
             if (layout.desks) {
                 layout.desks.forEach((desk, idx) => {
                     if (!desk.isNoise) {
-                        const key = `${this.currentRoom}_desk_${idx}`;
-                        if (this.readClues.has(key) || this.readClues.has(`${this.currentRoom}_${idx}`)) {
+                        const key = `${roomNum}_desk_${idx}`;
+                        if (this.readClues.has(key) || this.readClues.has(`${roomNum}_${idx}`)) {
                             count++;
                         }
                     }
@@ -221,11 +222,24 @@ window.Game = window.Game || {};
             const props = (layout.props || []).concat(layout.decor || []);
             props.forEach((prop, idx) => {
                 if (prop.clue && !prop.isNoise) {
-                    const key = prop.id || `${this.currentRoom}_prop_${idx}`;
+                    const key = prop.id || `${roomNum}_prop_${idx}`;
                     if (this.readClues.has(key)) count++;
                 }
             });
             return count;
+        },
+
+        getReadCluesCurrentRoom: function() {
+            return this.getReadCluesInRoom(this.currentRoom);
+        },
+
+        getReadCluesAllRooms: function() {
+            if (!window.Game.ROOM_LAYOUTS) return 0;
+            let total = 0;
+            for (const key in window.Game.ROOM_LAYOUTS) {
+                total += this.getReadCluesInRoom(key);
+            }
+            return total;
         },
 
         formatTime: function(totalSeconds) {
@@ -326,8 +340,8 @@ window.Game = window.Game || {};
         },
 
         resetMission: function(targetRoom = 1) {
-            let r = Number(targetRoom);
-            if (r < 1) r = r + 1;
+            let r = Number(targetRoom) || 1;
+            if (r < 1) r = 1;
             if (r > 5) r = 5;
 
             this.currentRoom = r;
@@ -338,6 +352,7 @@ window.Game = window.Game || {};
             this.quizSolvedByRoom = {};
             this.doorCodeInput = "";
             this.notebookPreviousMode = "PLAYING";
+            this.manualPreviousMode = "PLAYING";
             this.askedQuestionsByNpc = {};
             this.activeNPC = null;
             this.errors = 0;

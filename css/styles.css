@@ -2248,15 +2248,16 @@ canvas#gameCanvas {
 }
 
 .eval-icon-badge {
-    font-size: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
     font-weight: 700;
     line-height: 1;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
     flex-shrink: 0;
 }
 
@@ -2511,7 +2512,6 @@ body.is-fullscreen #game-container {
     display: none;
     margin-top: 30px;
     padding-top: 15px;
-    display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
     text-align: center;

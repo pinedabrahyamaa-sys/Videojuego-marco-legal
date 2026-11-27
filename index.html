@@ -5,25 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OPERACIÓN HACKER — Peritaje Forense y Marco Legal (Gaceta N.° 37.313)</title>
-        <link rel="icon" type="image/svg+xml" href="favicon.svg">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-        <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
 
     <header>
         <div class="header-tag">Peritaje judicial - Gaceta Oficial N.° 37.313</div>
-        <h1>OPERACIÓN HACKER</h1>
+        <h1>EXPEDIENTE 37.313</h1>
         <div class="subtitle">Auditoría Forense e Inspección de Evidencias Digitales (Ley Especial contra los Delitos
             Informáticos)</div>
     </header>
 
-            <!-- juego y barra de estado -->
+    <!-- juego y barra de estado -->
     <div id="status-bar">
         <div class="hud-item hud-room">
             <span class="hud-status-led" title="Diligencia en curso"></span>
@@ -64,23 +64,23 @@
         </div>
     </div>
 
-        <div id="game-container">
-                <canvas id="gameCanvas" width="840" height="520"></canvas>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="840" height="520"></canvas>
 
-                <div class="vignette-layer"></div>
+        <div class="vignette-layer"></div>
 
-                <div id="tactical-toast" role="status" aria-live="polite">
+        <div id="tactical-toast" role="status" aria-live="polite">
             <span class="toast-icon">§</span>
             <span id="toast-message">Expediente pericial - Gaceta Oficial N.° 37.313</span>
         </div>
 
-                <div id="transition-overlay">
+        <div id="transition-overlay">
             <div class="transition-spinner"></div>
             <div class="transition-text" id="transition-status-text">Consignando dictamen pericial...</div>
             <div class="transition-sub">Preservando cadena de custodia digital</div>
         </div>
 
-                <div id="room-transition-overlay" class="room-transition-overlay" style="display: none;">
+        <div id="room-transition-overlay" class="room-transition-overlay" style="display: none;">
             <div class="room-trans-content">
                 <div class="room-trans-tag">Inspección técnica en curso - CICPC</div>
                 <h2 id="room-trans-title" class="room-trans-title">Sala 1 - Oficina de Soporte</h2>
@@ -92,12 +92,12 @@
             </div>
         </div>
 
-                        <!-- pantalla de inicio -->
+        <!-- pantalla de inicio -->
         <div id="start-screen" class="screen-overlay">
             <div class="screen-card">
                 <div class="academic-stamp">USO ACADÉMICO</div>
 
-                                <div class="unefa-header">
+                <div class="unefa-header">
                     <img src="assets/escudo-unefa.png" alt="Escudo UNEFA" class="unefa-logo">
                     <div class="unefa-info">
                         <div class="unefa-title">UNEFA · Ingeniería de Sistemas</div>
@@ -106,9 +106,9 @@
                 </div>
 
                 <div class="card-header-badge">
-                    <span>Expediente N.° K-26-0048 · División de Investigaciones de Delitos Informáticos</span>
+                    <span> División de Investigaciones de Delitos Informáticos</span>
                 </div>
-                <h2 class="screen-title">OPERACIÓN HACKER - AUDITORÍA DEL CENTRO DE COMPUTACIÓN</h2>
+                <h2 class="screen-title">EXPEDIENTE 37.313</h2>
                 <p class="screen-desc">
                     Se apertura formalmente el procedimiento de inspección pericial en las instalaciones tecnológicas.
                     Su labor consiste en examinar cada estación de trabajo, verificar las evidencias documentales y
@@ -151,25 +151,34 @@
                 <div class="sector-select-block">
                     <div class="sector-select-title">ACCESO DIRECTO POR SECTOR:</div>
                     <div class="sector-select-grid">
-                        <button type="button" class="btn-sector-select" data-room="0" title="Sector 1: Oficina de Soporte">
-                            <span class="sec-num">01</span><span class="sec-sep">·</span><span class="sec-name">Soporte</span>
+                        <button type="button" class="btn-sector-select" data-room="1"
+                            title="Sector 1: Oficina de Soporte">
+                            <span class="sec-num">01</span><span class="sec-sep">·</span><span
+                                class="sec-name">Soporte</span>
                         </button>
-                        <button type="button" class="btn-sector-select" data-room="1" title="Sector 2: Núcleo de Servidores">
-                            <span class="sec-num">02</span><span class="sec-sep">·</span><span class="sec-name">Servidores</span>
+                        <button type="button" class="btn-sector-select" data-room="2"
+                            title="Sector 2: Núcleo de Servidores">
+                            <span class="sec-num">02</span><span class="sec-sep">·</span><span
+                                class="sec-name">Servidores</span>
                         </button>
-                        <button type="button" class="btn-sector-select" data-room="2" title="Sector 3: Área Financiera">
-                            <span class="sec-num">03</span><span class="sec-sep">·</span><span class="sec-name">Finanzas</span>
+                        <button type="button" class="btn-sector-select" data-room="3" title="Sector 3: Área Financiera">
+                            <span class="sec-num">03</span><span class="sec-sep">·</span><span
+                                class="sec-name">Finanzas</span>
                         </button>
-                        <button type="button" class="btn-sector-select" data-room="3" title="Sector 4: Central de Comunicaciones">
-                            <span class="sec-num">04</span><span class="sec-sep">·</span><span class="sec-name">Comunicaciones</span>
+                        <button type="button" class="btn-sector-select" data-room="4"
+                            title="Sector 4: Central de Comunicaciones">
+                            <span class="sec-num">04</span><span class="sec-sep">·</span><span
+                                class="sec-name">Comunicaciones</span>
                         </button>
-                        <button type="button" class="btn-sector-select" data-room="4" title="Sector 5: Laboratorio de Software">
-                            <span class="sec-num">05</span><span class="sec-sep">·</span><span class="sec-name">Laboratorio</span>
+                        <button type="button" class="btn-sector-select" data-room="5"
+                            title="Sector 5: Laboratorio de Software">
+                            <span class="sec-num">05</span><span class="sec-sep">·</span><span
+                                class="sec-name">Laboratorio</span>
                         </button>
                     </div>
                 </div>
 
-                                <div class="team-credits">
+                <div class="team-credits">
                     <div class="team-credits-header">
                         <span class="team-title">EQUIPO DESARROLLADOR</span>
                     </div>
@@ -200,10 +209,10 @@
             </div>
         </div>
 
-                        <!-- pantalla final y dictamen -->
+        <!-- pantalla final y dictamen -->
         <div id="victory-screen" class="screen-overlay" style="display: none;">
             <div class="screen-card victory report-card">
-                                <div class="print-official-header">
+                <div class="print-official-header">
                     <img src="assets/escudo-unefa.png" alt="Escudo UNEFA" class="print-unefa-logo">
                     <div class="print-header-text">
                         <div class="print-inst-top">REPÚBLICA BOLIVARIANA DE VENEZUELA</div>
@@ -228,7 +237,7 @@
                     indemnizaciones civiles correspondientes.
                 </p>
 
-                                <div class="report-meta-bar">
+                <div class="report-meta-bar">
                     <div class="report-meta-item">
                         <span class="report-meta-label">EXPEDIENTE:</span>
                         <span class="report-meta-val">K-26-0048</span>
@@ -243,7 +252,7 @@
                     </div>
                 </div>
 
-                                <div class="metrics-row">
+                <div class="metrics-row">
                     <div class="metric-box">
                         <span class="metric-label">TIEMPO TOTAL</span>
                         <span class="metric-val" id="victory-time">00:00</span>
@@ -258,9 +267,9 @@
                     </div>
                 </div>
 
-                                <div id="victory-table-container" class="table-scroll-container"></div>
+                <div id="victory-table-container" class="table-scroll-container"></div>
 
-                                <div class="victory-team-block">
+                <div class="victory-team-block">
                     <div class="victory-team-header">
                         <span class="team-title">EQUIPO PERICIAL DESARROLLADOR - INGENIERÍA DE SISTEMAS</span>
                     </div>
@@ -284,7 +293,7 @@
                     </div>
                 </div>
 
-                                <div class="print-signatures-block">
+                <div class="print-signatures-block">
                     <div class="print-sig-col">
                         <div class="sig-line"></div>
                         <div class="sig-title">Perito Instructor Responsable</div>
@@ -307,7 +316,7 @@
             </div>
         </div>
 
-                        <!-- modales del juego -->
+        <!-- modales del juego -->
         <div id="terminal-modal" role="dialog" aria-modal="true" aria-labelledby="q-title">
             <div class="modal-header">
                 <div class="terminal-header-top">
@@ -325,7 +334,7 @@
             <div id="q-options"></div>
             <div id="terminal-verdict" style="display: none;"></div>
 
-                        <div id="terminal-stamp" class="terminal-stamp-wrapper" style="display: none;">
+            <div id="terminal-stamp" class="terminal-stamp-wrapper" style="display: none;">
                 <div class="terminal-stamp">
                     <div class="stamp-inner">
                         <span class="stamp-text">CALIFICACIÓN VALIDADA</span>
@@ -334,7 +343,7 @@
                 </div>
             </div>
 
-                        <div id="terminal-keypad" style="display: none;">
+            <div id="terminal-keypad" style="display: none;">
                 <div class="keypad-status-banner">
                     <span class="keypad-status-icon">·</span>
                     <span>Calificación jurídica validada y guardada. Ingrese el código numérico del panel de
@@ -380,7 +389,7 @@
             </div>
         </div>
 
-                <div id="notebook-modal" role="dialog" aria-modal="true" aria-labelledby="notebook-title"
+        <div id="notebook-modal" role="dialog" aria-modal="true" aria-labelledby="notebook-title"
             style="display: none;">
             <div class="notebook-header">
                 <div class="notebook-title-group">
@@ -402,8 +411,8 @@
             </div>
         </div>
 
-                <div id="clue-modal" role="dialog" aria-modal="true" aria-labelledby="clue-title" class="clue-document">
-                        <div class="gaceta-masthead">
+        <div id="clue-modal" role="dialog" aria-modal="true" aria-labelledby="clue-title" class="clue-document">
+            <div class="gaceta-masthead">
                 <h1 class="gaceta-main-title">GACETA OFICIAL</h1>
                 <div class="gaceta-sub-republica">DE LA REPÚBLICA BOLIVARIANA DE VENEZUELA</div>
                 <div class="gaceta-double-rule"></div>
@@ -416,7 +425,7 @@
                 <div class="gaceta-law-title">Ley N° 48 · Ley Especial contra los Delitos Informáticos</div>
             </div>
 
-                        <div class="workstation-titlebar">
+            <div class="workstation-titlebar">
                 <div class="os-window-dots">
                     <span class="dot close"></span>
                     <span class="dot min"></span>
@@ -426,7 +435,7 @@
                 <div class="os-badge-secure">Evidencia digital - Solo lectura</div>
             </div>
 
-                        <div class="clue-body-wrap">
+            <div class="clue-body-wrap">
                 <div class="modal-header">
                     <span class="modal-badge-info" id="clue-badge-label">Registro inspeccionado</span>
                     <h2 id="clue-title">DOCUMENTO DE INSPECCIÓN</h2>
@@ -437,14 +446,16 @@
         </div>
 
         <!-- acta de entrevista testimonial -->
-        <div id="interview-modal" role="dialog" aria-modal="true" aria-labelledby="interview-name" style="display: none;">
+        <div id="interview-modal" role="dialog" aria-modal="true" aria-labelledby="interview-name"
+            style="display: none;">
             <div class="interview-header">
                 <div class="interview-badge">Acta de entrevista</div>
                 <div class="interview-person-info">
                     <h2 id="interview-name" class="interview-name">Funcionario</h2>
                     <span id="interview-role" class="interview-role">Cargo</span>
                 </div>
-                <button id="close-interview" class="modal-close-icon" type="button" title="Cerrar entrevista [E / Escape]">&times;</button>
+                <button id="close-interview" class="modal-close-icon" type="button"
+                    title="Cerrar entrevista [E / Escape]">&times;</button>
             </div>
             <div class="interview-statement-box">
                 <div class="statement-label">DECLARACIÓN REGISTRADA:</div>
@@ -455,11 +466,12 @@
                 <div id="interview-questions-list" class="interview-questions-list"></div>
             </div>
             <div class="interview-footer">
-                <button id="btn-close-interview-footer" class="cyber-btn" type="button">CONCLUIR Y VOLVER A LA INSPECCIÓN [E]</button>
+                <button id="btn-close-interview-footer" class="cyber-btn" type="button">CONCLUIR Y VOLVER A LA
+                    INSPECCIÓN [E]</button>
             </div>
         </div>
 
-                <div id="manual-modal" role="dialog" aria-modal="true" aria-labelledby="manual-title">
+        <div id="manual-modal" role="dialog" aria-modal="true" aria-labelledby="manual-title">
             <div class="manual-modal-header">
                 <div class="manual-title-group">
                     <span class="modal-badge-info">Consulta normativa</span>
@@ -480,9 +492,9 @@
         </div>
     </div>
 
-        <script src="js/data/rooms.js" defer></script>
+    <script src="js/data/rooms.js" defer></script>
     <script src="js/data/puzzles.js" defer></script>
-        <!-- scripts del juego -->
+    <!-- scripts del juego -->
     <script src="js/data/glossary.js" defer></script>
     <script src="js/engine/audio.js" defer></script>
     <script src="js/engine/state.js" defer></script>
